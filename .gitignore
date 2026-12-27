@@ -1,0 +1,10 @@
+/input/
+/.work/
+/STEER.md
+__pycache__/
+*.olean
+*.ilean
+*.olean.*
+*.aux
+*.log
+*.out

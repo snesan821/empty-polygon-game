@@ -1,0 +1,917 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=0.92in,vmargin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{RGB}{26,64,96}
+\definecolor{guard}{RGB}{173,63,23}
+\tikzset{maker/.style={circle,fill=ink,inner sep=1.65pt},
+         reply/.style={rectangle,fill=guard,inner sep=1.55pt},
+         axis/.style={densely dashed,black!60},edge/.style={ink,thick,line join=round}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\src}[1]{\cite[#1]{games}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{The speed of Breaker in the bichromatic\\ Erd\H{o}s--Szekeres game}
+\author{Sri Nesan}
+\date{27 December 2026}
+\hypersetup{pdfauthor={Sri Nesan},pdftitle={The speed of Breaker in the bichromatic Erdos--Szekeres game}}
+\begin{document}
+\vspace*{-4.7em}
+{\let\newpage\relax\maketitle}
+\vspace{-1.65em}
+\begin{abstract}
+Maker wants an empty convex polygon with all vertices her own. After each
+point she plays in the plane, Breaker plays a bounded number of points.
+We determine exactly when a constant number suffices. No finite speed
+stops a pentagon. Four replies prevent even six Maker points with a hull
+free of Breaker points. This answers the existence question of
+D\v{z}uklevski, P\'alv\"olgyi, Pokrovskiy, T\'oth, Valla and Verlinde.
+For hexagons the least integer speed is three or four. Lean verifies
+the integer threshold and these hexagon bounds. By hand we obtain
+the lower bound $8/3$ on the reply rate.
+\end{abstract}
+
+\section{The answer}
+All points must be distinct, with no three collinear, including triples of
+both colours. A \emph{$k$-hole} consists of $k$ Maker points in convex
+position whose closed convex hull contains no other played point of
+either colour. Maker wins the instant such a set exists, before any
+reply. Breaker wins by continuing forever. These are the online
+bichromatic rules of \src{pp.~2--3}. At integer speed $s$, Breaker
+plays $s$ points per Maker point. Write $s(k)$ for the infimum of
+winning speeds, with $\inf\varnothing=\infty$.
+
+\begin{theorem}\label{main}
+In the online game,
+\[
+ s(4)=s(5)=\infty,\qquad s(k)\le 4\quad(k\ge6).
+\]
+Indeed Maker can force a pentagon against any bounded number of replies
+per turn. After each four-point reply Breaker can ensure that the hull of
+every five Maker points contains a Breaker point in its interior.
+\end{theorem}
+
+\begin{theorem}\label{six}
+Maker can force a hexagon against two replies per turn. More generally,
+this holds for any known bounded schedule with arbitrarily late blocks of
+consecutive turns with reply counts bounded termwise by $(2,2)$ or
+$(2,3,2)$. In particular $s(6)\ge 8/3$ when speed is the rate of play.
+\end{theorem}
+
+\paragraph{The printed question.}
+Section~4 of \src{p.~22} asks for the minimum speed, its limit, and
+whether any constant speed greater than one suffices for $3<k<8$. Theorem~\ref{main}
+answers the last question with \emph{no} for four and five and \emph{yes} for six and seven. Previously the bounds were twelve
+from $k=8$ and six from $k=17$ \src{Theorems~8 and 10, pp.~12, 15}.
+Maker wins below two \src{Theorem~5, p.~9}. Two suffice in one round,
+where all of Maker's points are known in advance
+\src{Proposition~7, p.~10}. The last section of \cite{games} also asks
+whether two suffice over many rounds. Theorems~\ref{main} and~\ref{six}
+say no for $3\le k\le6$. We do not know for larger $k$.
+Deleting vertices preserves emptiness, so $s(k)$
+decreases weakly and its limit is still between two and four.
+
+\paragraph{Timing.}
+For a rate $s>0$ we count moves at times $i$ for Maker and $j/s$ for
+Breaker, ties to Maker. The noninteger display on p.~3 of \cite{games}
+uses products by speeds, which if read literally give periods instead
+of rates. We use the number of replies per move as in the integer games
+and the proof on p.~9. A \emph{schedule} lists the number of replies after
+each Maker move. It is fixed and known in advance. A reply that is not
+used lapses and cannot be saved for a later turn. The rate $s$ gives the
+schedule with $\lceil s(i+1)\rceil-\lceil si\rceil$ replies after Maker's
+move at time $i$. Our schedule statements do not depend on the reading of
+the display. The hand proofs allow any finite legal opening of Breaker points.
+
+\section{Two guards and a moving projection}\label{strip}
+A \emph{hit} means that a Breaker point, called a guard, is strictly
+inside a specified triangle. At a Maker point $c$ keep a list of earlier
+Maker points, called anchors. Test sides of the vertical through $c$.
+We want two properties.
+\begin{itemize}
+\item[(I)] If anchors $a,b$ are on opposite sides, hit $cab$.
+\item[(II)] If distinct anchors $a,b$ are on the same side, and $d$ is on
+the other side, hit at least one of $cad,cbd$, subject to a separation
+condition on $d$.
+\end{itemize}
+One anchor in (II) would allow $d$ to approach the continuation of $ac$
+and squeeze the triangle flat. Two anchors give a gap between slopes.
+
+\begin{lemma}\label{guards}
+Suppose that $c$ and its finitely many anchors are in general position,
+the anchors have horizontal distances greater than $r>0$ from $c$, and
+all ordinates lie in a strip of height one. Two guards arbitrarily close
+to $c$ give (I) and (II) for every $d$ in the strip at horizontal
+distance at least $r$. They may be chosen in open sets. The same
+physical guards work under all sufficiently small shears
+$X\mapsto X+\theta Y$, testing distances in the sheared coordinates.
+\end{lemma}
+\begin{proof}
+Translate $c$ to zero. Choose $g>0$ less than half the smallest
+difference between distinct anchor slopes, arbitrary if there are fewer
+than two. Bound $1/r$ and the absolute anchor slopes strictly by $M$.
+Choose heights $h_+,h_->0$ with $4h_\pm<rg$. The opposite edge in
+each triangle in (I) crosses the vertical away from zero. Thus for
+sufficiently small heights one of $(0,h_+),(0,-h_-)$ lies strictly
+inside. Preserve these finitely many strict hits.
+
+For (II) reflect horizontally if needed so $d$ is on the right. Its
+slope $z$ from $c$ has $|z|\le 1/r$. Some anchor slope $v$ of the two
+differs from $z$ by at least $g$. Reflect vertically if necessary to get
+$z-v\ge g$. The two vertices are now $(-u,-uv)$ and $(x,xz)$, with
+$u,x\ge r$. For the guard $(p,q)$ near the positive ideal height $h$
+in these coordinates require $|q-h|+M|p|<h$. Its coefficients at the
+two vertices, with the balance at $c$, are
+\[
+ \frac{q-pz}{u(z-v)},\qquad \frac{q-pv}{x(z-v)} .
+\]
+Both numerators lie in $(0,2h)$ and both denominators exceed $4h$.
+The three coefficients are positive. The heights for the two signs can
+be set independently. All tests on the finite data are strict and
+persist under small shears. Only the strip height and $r$ enter the
+bound for the unknown $d$. Choose guards successively off all lines
+spanned by previous points, in particular off the line through $c$
+and the first guard.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,scale=.88]
+\fill[ink!8] (-2.6,1.36)--(0,0)--(2.18,.72)--cycle;
+\draw[edge] (-2.6,1.36) node[maker,label=left:$a$]{}--(0,0) node[maker,label=below left:$c$]{}--(2.18,.72) node[maker,label=right:$d$]{}--cycle;
+\draw[ink] (-2.35,-.84) node[maker,label=left:$b$]{}--(0,0);
+\draw[axis] (0,-1.03)--(0,1.54);
+\draw[axis] (1.38,-.9)--(1.38,1.5);
+\draw[<->] (0,-.72)--node[below]{$r$}(1.38,-.72);
+\node[reply] at (.05,.46){};\node[reply] at (.04,-.39){};
+\begin{scope}[shift={(6.2,0)}]
+\draw[gray](-2.35,1.45)--(2.35,1.45) (-2.35,-1)--(2.35,-1);
+\draw[axis](-2.35,.18)--(2.35,.18);
+\foreach \x/\y in {-1.65/1.1,-.45/.72,.4/-.65,1.32/-.28}{
+\draw[gray,->](\x,\y)--({\x+.67*\y},\y);
+\node[maker] at (\x,\y){};
+\draw[ink,thick] ({\x+.67*\y-.25},.18)--({\x+.67*\y+.25},.18);
+\draw[axis] ({\x+.67*\y},\y)--({\x+.67*\y},.18);}
+\node[right] at (2.35,.85){$Y>0$};
+\node[right] at (2.35,-.47){$Y<0$};
+\end{scope}
+\end{tikzpicture}
+\caption{One guard hits the shaded triangle. At right the two half-planes
+have been mapped to strips. A shear moves each point horizontally by
+$\theta Y$. Its exclusion interval moves with its projection.}
+\label{charts}
+\end{figure}
+
+\paragraph{A first strategy.}
+Split the board into $y\ge0$ and $y<0$. For $\varepsilon=1,-1$,
+respectively, use the charts
+\[
+ (X,Y)=\left(\frac{x+\theta y}{1+\varepsilon y},
+             \frac{y}{1+\varepsilon y}\right).
+\]
+Each image fits in a strip of height one. These maps take segments to
+segments where the denominator is positive, by reweighting convex
+coefficients by the denominators and normalizing. The inverse is defined
+on $1-\varepsilon Y>0$, an open set containing each centre. Hits pull
+back, and the guards need only belong to this inverse domain.
+
+In each chart keep distinct abscissas and pairwise disjoint closed
+intervals $[X_c-r_c,X_c+r_c]$ of positive radius. Use the earlier
+points of that class as anchors. At each centre keep (I) and (II) for
+$d$ outside the open interval. Allow the parameter to vary over an
+open neighbourhood with the same radii and physical guards. On arrival
+choose a parameter in the neighbourhood avoiding all ties. A pair of
+distinct points forbids at most one parameter, since the unsheared
+chart is injective. The new abscissa belongs to at most one closed
+interval. Shrink it if necessary, insert a disjoint interval about the
+arrival, and apply Lemma~\ref{guards} at the new and any changed
+centre. The old list at a changed centre stays fixed. Strict gaps and
+finitely many open conditions leave room for the next change. No
+limiting value of $\theta$ is required.
+
+Among five points of one class after a reply take the first two as
+anchors. In a hull without a hit each of the other three must be an
+extreme in the horizontal order, by (I) and (II), an impossibility.
+Of ten points just after Maker plays, at least nine are old, hence five
+in one class. This proves the four-reply bound from ten on. We next
+remove the loss from splitting the plane.
+
+\section{One centre for the whole plane}\label{pole}
+Choose a reference point $O$ after Maker's first move, off the board
+and off all lines spanned by board points. Leave it unplayed. A direction
+is now a line through $O$, taken modulo $\pi$. Give each Maker point
+$c$ a closed interval $I_c$ of directions about $Oc$, of positive
+half-width less than $\pi/4$, with all intervals disjoint. Use all
+Maker points preceding $c$ as anchors. Replace the vertical by $Oc$ in
+(I) and (II), requiring (II) for every $d$ with $Od$ outside $I_c$.
+
+\begin{lemma}\label{sign}
+If these conditions hold after a reply, every five Maker points have a
+hit in a triangle of their own.
+\end{lemma}
+\begin{proof}
+Let $a,b$ be the first two. Without a hit, for each other $c$ they
+are on the same side of $Oc$ by (I). Both remaining points $d$ are
+also on that side by (II), since $Od\in I_d$. Label $c$ by the sign of
+$\det(c-O,a-O)$. Two of the three labels agree, say at $c,d$, giving
+equal signs to $\det(c-O,d-O)$ and $\det(d-O,c-O)$. These nonzero
+determinants are negatives. This works even if $O$ is inside the hull.
+\end{proof}
+
+\paragraph{Away from $O$.}
+Rotate coordinates to $O=(0,0)$, $c=(0,R)$. Fix a cutoff $\delta>0$
+and let $\eta$ be the half-width of $I_c$. For $|Od|\ge\delta$ outside
+the interval,
+\[
+ |X_d|\ge\delta\sin\eta,\qquad
+ \left|\frac{Y_d-R}{X_d}\right|\le\frac{1+R/\delta}{\sin\eta}.
+\]
+These are the only two bounds used for $d$ in Lemma~\ref{guards}.
+Take $r$ smaller than the first lower bound and all anchor distances
+from the axis, and enlarge $M$ accordingly. We get open guard regions
+about $(0,R+h_+)$ and $(0,R-h_-)$, called outward and inward, also
+giving (I). Take $h_\pm<R/2$. One may choose both points on a single
+new line through $O$, tilted slightly to either specified side, since
+the ideal positions are on the same ray and the regions are open.
+Alternatively one can put the inward guard exactly on $Oc$ if $c$
+is its only occupant.
+
+\paragraph{Near $O$.}
+For any anchor $a$ and $d$ on opposite sides of $Oc$, the segment $ad$
+crosses the axis at a height tending to zero as $d\to O$. Choose
+$0<\delta<R/4$ so this height is below $R/2$ whenever $|Od|\le\delta$,
+for all anchors. Thus every exact inward guard above $R/2$ hits $cad$.
+For anchors on one specified side the guard may even be tilted a
+little towards them. Indeed on the closed opposite half-disk, including
+its diameter, the side tests at $ca$ and $ad$ are strict with a uniform
+margin by compactness. At $cd$ the test is weak on the diameter and
+becomes strict everywhere on moving horizontally towards $a$, since
+$Y_d<R$. A further sufficiently small perturbation preserves all tests.
+
+For the other side we may instead use a point $w$ close to $O$ on a ray
+strictly inside all the angles $cOa$ on that side. Such a ray exists
+just next to $Oc$ by finiteness. A sufficiently near point lies strictly
+in every $Oca$, hence also in $dca$ for all sufficiently small $|Od|$
+by continuity. With no anchors on that side the choice is free. Choose
+$w$ first, then decrease $\delta$ as needed before setting the heights.
+Keep this near-$O$ protection forever, even when $I_c$ shrinks.
+
+\paragraph{Which lines remain available?}
+Call a line through $O$ full if it has two played points and single if it
+has one. Maintain the following after each reply.
+\begin{enumerate}
+\item Every Maker line is full. Thus no later Maker point can tie its
+direction, and $O$ itself is illegal from the first reply on.
+\item Within $I_c$ there is no single line, with one permitted exception,
+the line of $c$'s outward guard $q$. In this case $c$'s inward guard is
+exact and already meets the inward tests for half-width
+$\tfrac12\angle(Oc,Oq)$, using the short distance modulo $\pi$.
+\end{enumerate}
+An interval is always small enough to exclude pre-existing single lines
+other than its own incoming line. Here is the full cost of a turn.
+\begin{center}
+\begin{tabular}{lrrr}
+Arrival & Old centre & New centre & Total\\\hline
+Outside, empty line &0&2&2\\
+Outside, single line &0&3&3\\
+Inside, empty line &2&2&4\\
+Inside, single line &1&3&4
+\end{tabular}
+\end{center}
+
+\paragraph{Empty incoming line.}
+If the arrival enters $I_c$, including its endpoints, shrink $I_c$ past
+the arrival and its possible single line. Place a fresh pair for $c$
+on a common unused line, using the old cutoff and list. This leaves no
+new single line. Give the arrival a disjoint interval. There choose an
+outward guard $q$ on an unused line strictly inside it after fixing the
+near cutoff. Only now choose the exact inward guard, close enough to
+pass the tests for the narrower width in item~2. The new line of the
+Maker point is full. This also starts the strategy with an empty list.
+
+\paragraph{Single incoming line outside the intervals.}
+The arrival $d$ fills its line. Put $w$ near $O$ on an unused ray just
+to one side of $Od$ as above, outside all existing intervals. Give $d$
+an interval missing $Ow$. Choose the cutoff and put the two guards on
+a common unused line tilted towards the other side. The inward one
+covers that side near $O$.
+
+\paragraph{Single incoming line inside $I_c$.}
+It must be $Oq$. The arrival $d$ fills that line. Shrink $I_c$ to the
+prepared width. The inward guard still works, so add just one outward
+guard $r$ on an unused line strictly between $Oc$ and $Od$ inside the
+shrunken interval. For $d$ use this very line $Or$ for $w$. Starting
+with the ray towards $d$, rotate towards the nearest ray of $Oc$ along
+the short arc. The ray of $Or$ comes before every earlier Maker ray
+on that side. Indeed the entire arc was in the old $I_c$, containing
+no Maker direction other than $Oc$. This reasoning includes $d$ on
+the ray opposite $q$. Thus $w$ works and fills $Or$. Finish at $d$ as
+in the preceding case. Neither interval now contains a single line.
+
+All new directions can avoid finitely many occupied lines. On a
+prescribed line with at most one occupant, each spanned line forbids
+at most one distance. Choose sequentially, avoiding coincidences too.
+Spare moves can go on unused lines outside all intervals, where a
+nonempty open arc remains. The table exhausts the cases by disjointness.
+Lemma~\ref{sign} now applies to five old points of any proposed six,
+proving the upper bound in Theorem~\ref{main}.
+
+\section{Playing prescribed midpoints online}\label{joins}
+For the converse Maker will arrange many lines with two of her points
+on each. Two such points protect a whole line by general position.
+Only later will Maker play near the ends of the corresponding segments.
+First she needs a dense supply of first points. We give a version that
+also controls directions, for use in Theorem~\ref{six}.
+
+Fix an integer upper bound $s\ge1$ on the number of replies between
+Maker moves and write $K=s+1$. A \emph{site} is an auxiliary point,
+not a move. There are left sites $U_i$ and right sites $V_j$, where
+left and right refer to parts of a bipartite graph, irrespective of
+geometric position. An edge $ij$ records that Maker owns
+$A_{ij}=(U_i+V_j)/2$. Call the left indices rows. Each right index
+has one of $h$ colours.
+
+\begin{lemma}\label{midpoint}
+Fix positive integers $h,D,B$ with $B\ge 2h^2D$. Prescribe one open disk
+for the left sites and one for each right colour. From any finite board
+Maker can obtain, for some multiple $n$ of $B$ and in a number of moves
+bounded in advance, $n$ rows and $n/B$ right sites per colour in their
+respective disks, with all coordinates jointly algebraically independent
+over $\mathbb Q$. At least $n/2$ rows have $D$ edges of each colour.
+\end{lemma}
+
+\paragraph{A translation test.}
+Consider distinct old board points $P_1,P_2,P_3$ and distinct candidates
+$C_1,C_2,C_3$, each triple noncollinear. For a generic translation $t$,
+if the three lines $P_i(C_i+t)$ concur then the corresponding sides of
+the triangles are parallel. To see this, take affine coordinates with
+the $P_i$ at $(0,0),(1,0),(0,1)$ in order. Write the translated
+candidates as $(x,y),(x+a,y+b),(x+c,y+d)$. Concurrence requires
+\[
+ \det\begin{pmatrix}
+ -y&x&0\\
+ -y-b&x+a-1&y+b\\
+ 1-y-d&x+c&-x-c
+ \end{pmatrix}=0 .
+\]
+A translation with coordinates algebraically independent over the field
+of the finite data can satisfy this only if the polynomial vanishes
+identically, since $(x,y)$ is an invertible affine change of $t$. At
+$y=0$ the coefficient of $x^2$ is $-b$. At $x=0$ the coefficient of
+$y^2$ is $c$. With $b=c=0$ the value at $(1,1)$ is $a-d$.
+Thus the candidate triangle is a translated scalar multiple of the old
+one. We must allow such copies, which Breaker might have prepared.
+
+\begin{lemma}\label{count}
+Suppose two disjoint blocks of sites have only internal edges and the
+site coordinates are jointly algebraically independent. Choose $m$ rows
+from the first block and $m$ right sites from the second. If the old
+board has at most $m^{3/2}$ points and $32K$ divides $m$, Maker can
+add $m/(32K)$ edges in distinct rows of this square after arbitrarily small changes
+of the parameters that preserve all internal midpoints and independence.
+\end{lemma}
+\begin{proof}
+The $m^2$ candidates $C_{ij}=(U_i+V_j)/2$ are distinct and no three
+are collinear. Indeed the formal vectors $e_i+f_j$ in a space with
+basis indexed by the sites are vertices of a cube. A line through two
+vertices contains no third, by looking at a coordinate on which they
+differ. Independent formal differences have a nonzero determinant
+polynomial under projection to the plane, since a linear map can send
+them to the two coordinate vectors. Evaluating at the actual site
+coordinates preserves nonvanishing by independence.
+
+Call a pair of cells \emph{mixed} if both indices change. Its direction
+is unique among mixed pairs. Two proportional formal differences must
+agree up to sign, as their entries are $0,1,-1$. The positive entries
+identify one cell and the negative entries identify the other. The
+same projection argument transfers this to the plane. Consequently at
+most $m^3$ mixed pairs are parallel to old pair lines, one per possible
+old point pair at most.
+
+In the first block change every $U$ by $2t$ and every $V$ by $-2t$.
+The internal midpoints stay fixed and the square moves by $t$.
+Take $t$ arbitrarily small with coordinates algebraically independent
+over the field of all parameters and board coordinates. This is possible
+in every open rectangle, since that field is countable and adjoining
+one real still leaves a countable field. Keeping $t$ as an extra variable
+makes the change invertible over $\mathbb Q$, so the new parameters
+remain independent. No translated candidate coincides with an old point
+or lies on an old pair line. No line through two translated candidates
+contains an old point. Each failure would impose a nontrivial equation
+on $t$. The translation test applies to all triples at once.
+
+\paragraph{How many cells can be lost?}
+During the proposed moves there are $T\le m/32$ new board points,
+including both colours. The old board stays fixed for this count.
+Discard coincidences with new points and cells on lines through two
+new points. These cost at most
+$T+2\binom{T}{2}=T^2$ cells, since no three candidates are collinear.
+The only remaining obstruction is a line joining an old point to a new
+one. Assign each cell so excluded to just one witnessing pair $(P,N)$,
+old point first. Group cells by $N$. Write $h_N$ for the group sizes,
+$H=\sum_N h_N$ and $Q=\sum_N h_N^2$.
+
+Within a group, two cells cannot have the same old witness $P$, since
+their line would pass through $P$. In a group of size at least three
+take any two mixed cells and any third cell. Their three witness lines
+concur at $N$, so the translation test makes the mixed pair parallel
+to the corresponding old pair. This applies even if $N$ was chosen
+with full knowledge of $t$. Since cells were assigned once, the bound
+$m^3$ counts such unordered pairs across \emph{all} large groups.
+A two-cell group need not pass the test, but there are at most $T$
+such groups. For unmixed pairs each cell has only $2(m-1)$ possible
+neighbours in its row or column. Thus, counting ordered pairs including
+the diagonal,
+\begin{align*}
+ Q&=H+2\sum_N\binom{h_N}{2}
+ \le H+2m^3+2T+2(m-1)H\le 5m^3,\\
+ H^2&\le TQ\le 5m^4/32.
+\end{align*}
+Here $H\le m^2$ and the second line is Cauchy's inequality. Hence
+$H<m^2/2$ and $H+T^2<m^2$. We may even discard every row already used in this join, costing at most $Tm\le m^2/32$ further cells. A legal candidate still remains.
+This proves the lemma, including the possibility of a whole row lost
+to a single new point.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{midpoint}]
+Give each row a quota of $D$ edges per colour. For
+$L=128KBhD$ levels start with $2^L$ blocks of $m_0$ rows and
+$m_0/B$ right sites of each colour, where $m_0$ is a sufficiently
+large multiple of $32KB$. Put $n=2^Lm_0$. Choose independent coordinates
+in the prescribed disks. If the initial board has $P$ points, require
+\[
+ (P+KhDn)^2\le (m_0/B)^3 .
+\]
+This is possible because $L$ is fixed before $m_0$, and bounds the
+square of the board size throughout, by the quotas.
+
+Pair blocks of equal size at each level, joining each pair into one
+block. Suppose the two children have $b$ rows each. If their union has
+at most a fraction $1/(2hD)$ of incomplete rows, do nothing. Otherwise one child has
+at least $b/(2hD)$ incomplete rows. Assign to each such row one missing
+colour. Some colour occurs at least $b/(2h^2D)\ge b/B$ times. Use
+$m=b/B$ such rows against the other child's $m$ sites of that colour
+in Lemma~\ref{count}. The distinct rows ensure the quotas are respected. All shifts can
+stay inside the open disks.
+
+After level $j$ every block has at least
+$\min\{hD-1/2,j/(64KB)\}$ edges per row on average. Indeed a skipped
+join already meets the first bound. An active join averages the two
+previous densities and adds $m/(32K)$ edges on $2b$ rows.
+At level $L$ the average deficit from the quota $hD$ is at most
+$1/2$. Each incomplete row has deficit at least one, so at least
+half the rows are complete.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,scale=.89]
+\draw[axis] (-3,0)--(2,0);
+\draw[edge] (-2.5,.75) node[maker,label=above:$L'$]{}--(-.35,0)node[maker,label=below:$A$]{}--(.56,0)node[maker,label=below:$B$]{}--(1.8,.75)node[maker,label=above:$R'$]{}--cycle;
+\draw[guard,->](-2.5,0)node[below]{$L$}--(-2.5,.64);
+\draw[guard,->](1.8,0)node[below]{$R$}--(1.8,.64);
+\begin{scope}[shift={(5.45,.15)}]
+\node[maker,label=left:$p$] at (0,0){};
+\foreach \a in {-68,-27,27,68,112,153,207,248}{
+\begin{scope}[rotate=\a]
+\filldraw[draw=ink,fill=ink!10] (0,0)--(.91,-.075)node[maker]{}--(1.29,-.075)node[maker]{}--(1.82,0)node[maker]{}--cycle;
+\end{scope}}
+\end{scope}
+\end{tikzpicture}
+\caption{After $A$ and $B$ secure the line, lift the two sites (left).
+At right are eight of the directions needed at one site for a hexagon. Their widths can be arbitrarily small.}
+\label{lifting}
+\end{figure}
+
+\section{Securing lines and lifting the sites}\label{secure}
+Take the rows meeting every quota and their edges. We use disks so
+small that for every edge the endpoints have distinct horizontal
+coordinates, in the desired order for its colour. Make one last change
+\[
+ L_i=U_i-w,\qquad R_j=V_j+w .
+\]
+Choose $w$ sufficiently small and generic over all current data. This
+preserves independence and every midpoint, even of an edge later
+discarded. No site is occupied. Each edge line $L_iR_j$ contains only
+its own midpoint $A_{ij}$ on the board, since varying $w$ pivots it
+about that midpoint. Distinct edge lines meet three at a time only at
+a common site. Indeed the independent sites have no three collinear,
+which handles a pair of edges sharing a site. For three disjoint edges,
+concurrence imposes a nonzero polynomial equation, since the last line
+can vary freely. No nonincident site is on an edge line.
+
+An available line has just its midpoint on the board. Maker can
+\emph{secure} it by playing a second point $B_{ij}$ strictly between
+$A_{ij}$ and $R_j$. Avoid every other edge line, every site and all
+spanned lines. Each excludes at most one point of the open segment.
+No further point can ever be played anywhere on the secured line.
+In particular both sites are now safe from occupation. An available
+line receiving a Breaker point is lost.
+
+\paragraph{From secured lines to quadrilaterals.}
+For any collection of secured lines, Maker may wait any finite time,
+playing legally, before the following operation. Lift the incident sites
+by the same small positive vertical distance. On each line the lifted
+ends and $A,B$ form a strictly convex quadrilateral in the order
+$L',A,B,R'$ (Figure~\ref{lifting}). In coordinates with $AB$ horizontal
+the two ends are strictly on the same side and project beyond $A,B$
+respectively. As the lift tends to zero the hull tends to the segment.
+It therefore excludes all other current points and nonincident sites
+for a sufficiently small lift.
+
+We can moreover ensure that no point is interior to three such hulls.
+For three edges without a common end the limiting closed segments
+have empty common intersection. Otherwise their lines would concur.
+This persists under small changes, since a sequence of common points
+would have a convergent subsequence in a bounded region. Two incident
+hulls meet only at their shared end for small lifts. Viewed from that
+end their closed sectors shrink to distinct rays, so the direction sets
+are separated by a positive angle. These finitely many conditions
+persist for arbitrary choices in sufficiently small, disjoint open disks
+about the lifted sites, using one point consistently for each site.
+We may also require the directions to all three opposite vertices
+to stay in any prescribed open cone containing the original ray.
+
+Play once in each disk off the finitely many forbidden lines. Even a
+reply in a future disk cannot prevent this. In $v$ moves at most $2sv$
+quadrilaterals are spoiled, including the last replies. Indeed each
+new Breaker point is inside at most two final hulls and cannot be on
+an edge by general position. The disk choices already excluded all
+other Maker points and the old board.
+
+\paragraph{Finishing one move later.}
+An empty convex polygon after a reply can always be enlarged by one
+vertex. Near the relative interior of one edge, step just outside its
+supporting line while staying strictly inside all other supporting
+half-planes. The added triangle can avoid the finite remaining board.
+An open choice avoids all spanned lines. The new polygon wins immediately
+if it has the required size.
+
+\subsection*{The short argument for a pentagon}
+Use Lemma~\ref{midpoint} with $h=1$ and $D>8sC$, where
+$C=(2s+1)K^2+2sK$. Give each available edge weight $K$ to the
+power of its number of safe ends. Only ends of secured edges count as
+safe. Let $W$ be the greatest total incident weight at an unsafe site,
+zero if none. If $W>0$ secure an available edge at a maximizing site.
+Otherwise secure any available edge. Continue until no edge is available.
+
+Before deleting the chosen edge, marking the new safe ends increases
+weight by at least $(K-1)W$. Deletion costs at most $K^2$.
+A reply off all sites loses at most $2K^2$. At an unsafe site it loses
+at most $W+2K$, since at most two incident edges could have gained,
+each from weight one to $K$. Thus the net loss is at most
+\[
+ K^2+s(W+2K+2K^2)-(K-1)W=C.
+\]
+Initial weight is at least $Dn/2$ and final weight zero. More than
+$4sn$ edges are secured. Lifting uses at most $2n$ moves, so a
+quadrilateral survives and the next move gives a pentagon. This proves
+the remaining claims of Theorem~\ref{main}.
+
+\section{Keeping several directions at one vertex}\label{fan}
+For a sixth vertex we need a pentagon that survives a reply. It helps
+to have a choice of directions at the same vertex. Fix narrow
+open cones about the rays
+\[
+ (\pm1,j/2),\qquad j=-6,-5,\ldots,6,
+\]
+using both signs. Use the horizontal displacement in absolute
+value as unit. Require that the vertical displacement per unit differs
+from the indicated value by less than $1/20$.
+
+\begin{lemma}\label{star}
+Against any bounded number $s$ of replies, Maker can obtain, after a
+reply, 26 empty quadrilaterals sharing one vertex $p$. In each cone
+at $p$ one of the quadrilaterals has all three other vertices.
+The turn on which the construction ends can be postponed to any
+sufficiently late turn chosen before lifting.
+\end{lemma}
+\begin{proof}
+Use $h=26$ right colours. Choose the left disk near zero and the right
+disks near the indicated vectors so that every corresponding
+ray lies in its cone. We want several lines of each colour secured
+at many rows. A single reply at a site could otherwise destroy a whole
+colour. Set
+\[
+ F=5s,\quad A=1+2shF,\quad \alpha=1/(8K^h).
+\]
+Take integers $D,B$, in that order, so large that
+\begin{align*}
+ D&\ge8shK^h, & \alpha D&>A+F,\\
+ B&\ge\max\{2h^2D,16shK^h,hA/\alpha\}.
+\end{align*}
+Apply Lemma~\ref{midpoint}, retaining exactly $D$ edges per colour at
+each complete row. Make the last generic shift of Section~\ref{secure}.
+There are at most $hn/B$ right sites.
+
+\paragraph{First protect the right sites.}
+Keep both available and secured edges, deleting only lost ones.
+A star consists of one retained edge of each colour in a single row.
+Give it weight $K^j$ if $j$ of its right sites are safe. Write $Z$ for
+the sum over surviving stars, initially at least $nD^h/2$. While an
+unsafe right site has positive incident star weight, take one, $r$,
+with maximum such weight $W$. Secure an incident edge in a surviving
+star. This makes $r$ safe, multiplying every star containing it by
+$K$. The gain is $sW$.
+
+Here the order of the gains and losses matters. Charge a reply at an
+unsafe right site the \emph{pre-move} weights of the stars it deletes,
+at most $W$. These charges over a turn are covered by the gain.
+There are two additional costs.
+\begin{enumerate}
+\item A reply at a left site or off the sites can destroy stars in
+at most two rows. Even at their increased weights this costs at most
+$2K^hD^h$ per reply. There are at most $hn/B$ turns, since each
+protects a new right site. Total cost is at most $nD^h/8$.
+\item At another right site $r'$ a deleted star may have just gained
+weight. It must contain both $r,r'$. In any row incident with $r$
+there are at most $D^{h-2}$ such stars per $r'$ (zero for the same
+colour). Charge at most $sK^hD^{h-2}$ per row incident with $r$ on
+that turn. Each row is charged on at most $hD$ turns, once per original
+neighbour. Thus the total extra cost is at most
+$shnK^hD^{h-1}\le nD^h/8$.
+\end{enumerate}
+Consequently $Z\ge nD^h/4$ at termination. Every edge in a surviving
+star has a safe right site. If a row has fewer than $\alpha D$ surviving
+edges of some colour it contributes at most
+$K^h\alpha D^h=D^h/8$. All rows together of this kind account for at
+most $nD^h/8$, and any row contributes at most $K^hD^h$. Thus at
+least $\alpha n$ rows have at least $\alpha D$ edges of every colour.
+In such a row every retained edge occurs in a star.
+
+\paragraph{Now finish rows.}
+Choose one of these rows and secure $F$ lines per colour there,
+counting previously secured lines. If the row is unsafe the first
+move protects it. Thereafter no site on these edges is playable, so
+each reply can lose at most two lines. Even over $hF$ moves there is
+room, since $\alpha D>F+2shF$. Discard this row from consideration
+and any other candidate row losing a line during the operation.
+A reply can affect at most two candidate rows, because their right
+sites are safe. This uses up at most $A$ rows per completed row.
+We obtain $l\ge\alpha n/A$ completed rows, and the number of right
+sites used is at most $hn/B\le l$.
+
+Lift just the chosen lines and their ends. There are at most $2l$
+disk moves, so at most $4sl$ quadrilaterals are spoiled. To lose a
+whole colour at every row would cost at least $Fl>4sl$.
+Some row therefore supplies all the directions. The number of
+incident sites is known before lifting. The waiting option of
+Section~\ref{secure} gives the timing assertion.
+\end{proof}
+
+\section{The hexagon}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{six}]
+By Lemma~\ref{star} let the construction end just before a block of one of
+the two kinds.
+Rotate the axes slightly so the horizontal through $p$ contains no
+other point. Play $q$ on it just to the right of $p$. We can avoid
+all forbidden positions and keep the cone errors below $1/12$
+when viewed from any point within $2|pq|$ of the original vertex. Translate and scale so
+$p=(0,0)$ and $q=(1,0)$.
+
+Each triple for the eight directions $(\pm 1,\pm2)$ and
+$(\pm1,\pm1/2)$ together with $p,q$ gives
+an empty pentagon before the reply. Here and below we use the following
+elementary observation. Split the common vertex into two nearby
+points. If the three far vertices lie strictly on one side of their
+joining line, the two new points are exposed by that line. Each far
+vertex remains extreme by its original strict supporting inequality.
+The hull still misses every original point outside the old quadrilateral
+by positive distance. These last two facts hold uniformly for both
+points in a sufficiently small neighbourhood of the common vertex.
+Choose $|pq|$ small enough in advance for every split below, all of
+which stay within twice that distance from the original vertex.
+When a third nearby Maker point is omitted we check it separately.
+
+If a pentagon survives, extend it to six. Otherwise, to spoil the
+upper and lower pentagons on the left takes both replies, one above
+$pq$ and one below. To spoil those on the right the same two replies
+must serve on the respective sides. Hence both have abscissas strictly
+between zero and one, by the horizontal extents of the left and right
+pentagons. Choose the reply whose abscissa is closest to either endpoint.
+Reflect horizontally and interchange the names of the endpoints if
+necessary so that this reply $b=(x,y)$ has $0<x\le 1/2$.
+Reflect vertically if needed so $y<0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.04,font=\small]
+\coordinate (p) at (0,0);\coordinate (q) at (6,0);
+\coordinate (d) at (1.26,1.26);
+\draw[axis](-.7,0)--(6.9,0);
+\foreach \s in {-1,1}{
+\filldraw[fill=ink!8,draw=ink,thick] (p)--(d)--(-1.22,2.44*\s)node[maker]{}--(-.8662,1.6924*\s)node[maker]{}--(-.61,1.18*\s)node[maker]{}--cycle;
+\filldraw[fill=ink!8,draw=ink,thick] (q)--(d)--(8.46,1.23*\s)node[maker]{}--(7.7466,.8333*\s)node[maker]{}--(7.23,.575*\s)node[maker]{}--cycle;
+}
+\draw[axis](d)--(d |- p) node[below]{$t$};
+\draw[guard,densely dashed](d)--(2.52,.504)--(2.52,-.51);
+\node[reply,label=below:$b$] at (2.52,-.51){};
+\node[maker,label=below left:$p$] at (p){};
+\node[maker,label=below:$q$] at (q){};
+\node[maker,label=above:$d$] at (d){};
+\node[below right] at (2.52,0){$2t$};
+\end{tikzpicture}
+\caption{The second split, schematically. Two hulls end at $d$ from
+the left and two from the right. At $X=2t$ even the lower right hull
+is above the dashed lower bound through $d$, hence above $b$.}
+\label{miss}
+\end{figure}
+
+Set $t=x/2$ and consider $d=(t,t)$. On the left use the two triples
+of steep rays $(-1,\pm2)$ with $p,d$. On the right use the two
+triples of shallow rays $(1,\pm1/2)$ with $q,d$. These give four
+pentagons with pairwise disjoint interiors. Indeed they separate
+left from right at $X=t$. On the left the far vertices are strictly
+above or below $pd$, of slope one. On the right the slope of $dq$
+is $-t/(1-t)\ge-1/3$, again strictly between the two groups of slopes.
+The omitted endpoint is outside each hull by its abscissa.
+
+Both left hulls miss $b$ by abscissa. All vertices of the right hulls
+other than $d$ lie strictly above
+\[
+ Y=t-\tfrac35(X-t).
+\]
+For $q$ this follows from the slope of $dq$, and for the far vertices
+from the cone bound at $q$. At $X=2t$ the lower bound is $2t/5>0$.
+Thus $b$ misses all four. The strict tests persist for a small open
+perturbation of $d$, using the perturbed dividing lines. Choose it
+legally. In the $(2,2)$ case the other old reply and the next two replies can spoil at
+most three pentagons, since general position excludes boundary points.
+Extend the surviving one to six.
+
+\paragraph{Allowing a third reply in the middle.}
+Now suppose the counts are bounded by $(2,3,2)$. We may assume all
+four pentagons at $d$ were spoiled. Since $b$ missed all of them,
+each of the other four replies made after $q$ lies in exactly one. We may take
+$X_d<x$ and the slope of $pd$ within $1/100$ of one. Both initial
+replies lie to the right of $d$ by the choice of $b$.
+
+The other initial reply and one new reply then occupy the two right
+hulls. They are strictly below the continuation of $pd$, since $q$
+is below it and the far vertices there have slopes at most $3/5$
+from $q$. The two remaining replies occupy the upper and lower left
+hulls, respectively. Write $b_+$ for the upper one. It too must lie
+between the abscissas of $p$ and $d$. Indeed also test the pentagon
+on $p,d$ with far vertices in direction $(1,2)$. It lies above $pd$,
+misses $q$ and can only be spoiled by $b_+$. This forces $X_{b_+}>0$,
+while the upper left hull forces $X_{b_+}<X_d$.
+
+Shear by subtracting the slope of $pd$ times the abscissa from the
+ordinate, and scale by $1/X_d$. Rename $d$ as $r$. Now $p=(0,0)$,
+$r=(1,0)$ and $b_+=(u,w)$ with $0<u<1$, $w>0$. Apart from $b_+$
+and the lower left reply, all extra points ($q$ and three Breaker
+points) are in $X>1$, $Y<0$. The stated rays below are in these
+new coordinates. Each is available with vertical error less than
+$1/10$ per unit of absolute horizontal displacement, since the shear
+differs from subtracting $X$ by at most $1/100$ per unit. Rays viewed
+from any of the nearby vertices may be used, by the initial small
+choice of $|pq|$.
+
+\paragraph{The last split.}
+Take $e=(v,-\min(v,1-v))$, where $v=u/2$ if $u\le1/2$ and
+$v=(1+u)/2$ otherwise. For each row of the table use the displayed
+pair of near vertices and the three far vertices in the indicated
+direction. The last row uses a leftward ray at $e$.
+\begin{center}
+\begin{tabular}{lllcc}
+Pair & Side of pair line & Ray from & $v\le1/4$ & $v\ge3/4$\\\hline
+$p,e$ & above & $p$ & $(-1,2)$ & $(-1,1/2)$\\
+$p,e$ & below & $p$ & $(-1,1/2)$ & $(-1,-1/2)$\\
+$e,r$ & above & $r$ & $(1,1/2)$ & $(1,2)$\\
+$e,r$ & below & $e$ & $(-1,-2)$ & $(-1,-2)$
+\end{tabular}
+\end{center}
+To check availability, undoing the shear adds the signed horizontal
+component to the nominal vertical component. These values all belong
+to our list. The slopes of $pe,er$ are respectively $-1$ and in
+$(0,1/3]$ in the first case, and in $[-1/3,0)$ and $1$ in the
+second. Thus the two left groups straddle $pe$ and both are above
+$er$ even at the far vertices. The last two groups straddle $er$.
+The first two hulls end at $X=v$, the third starts there, and the
+fourth is below $er$. Their interiors are disjoint. Each omitted
+near vertex is outside by abscissa or, for $p$ in the last row,
+by the line $er$. Only the third hull extends beyond $X=1$, where
+it is above $Y=0$.
+
+The point $b_+$ misses all four. For $v\le1/4$ it has $X=2v$,
+so only the third hull could reach it above the axis. This hull
+lies below $Y=-v+\tfrac35(X-v)$ for $X>v$, by the slope bounds at
+$e$ and $r$. At $X=2v$ this is negative. For $v\ge3/4$ reflect the
+abscissa about $1/2$. Only the first two hulls could reach $b_+$,
+and the same upper bound with $v$ replaced by $1-v$ works for both.
+Again choose $e$ with a sufficiently small legal perturbation.
+The lower left reply and the last two replies cannot spoil all four.
+This proves the assertion for $(2,3,2)$.
+
+At rate $s<8/3$ the total number of replies in $N$ turns is
+$sN+O(1)$. For $2\le s<8/3$ each turn has two or three replies.
+Without arbitrarily late occurrences of the indicated blocks, any
+three consecutive late turns contain at most one two, forcing average
+at least $8/3$ in the limit. For $s<2$ each turn has at most two replies.
+\end{proof}
+
+\section{Limits of the two arguments}\label{barrier}
+\begin{proposition}
+For a fixed parallel projection or a fixed pole, take all earlier Maker
+points as anchors. Then condition (II) for all legal future points outside
+disjoint closed intervals can force four new guards on one turn. This holds even for a fixed finite
+partition with its own fixed projection or pole per class, testing
+only points in the same class.
+\end{proposition}
+\begin{proof}
+Some class is dense in an open disk. Otherwise one could successively
+shrink a disk away from each of the finitely many closures. Work away
+from the pole, using a local chart with vertical axes. For a pole at
+zero rotate to $y>0$ on a smaller disk and use $(x/y,1/y)$, which
+preserves triangles there by positive reweighting. Work in an open
+rectangle in the image. All required plays are in open sets and can
+avoid finitely many lines while staying in this class.
+
+Play two anchors near each of the four corners, then $c$ near the
+centre, with replies allowed throughout. After the reply to $c$ every
+segment from $c$ to an anchor misses the finite Breaker set by general
+position. Thus all triangles from one anchor to two points sufficiently
+near $c$ miss it too, by continuity. This also follows in the original
+coordinates, even for guards outside the chart.
+
+Play $d$ very close to $c$ to its right, with $cd$ nearly horizontal,
+separating top and bottom anchors. After the reply take a vertical
+separator in the open gap between the two closed intervals.
+Between the interval of $c$ and the separator take a hypothetical legal
+point just above $cd$, still near $c$. Condition (II) at $c$ for the two upper
+left anchors requires a hit strictly left of the separator and above
+$cd$. Repeat below, then use the two right pairs at $d$ with points
+between the separator and the interval of $d$. These four disjoint regions require
+four new points in the same reply.
+\end{proof}
+The hypothetical moves are alternatives. Here is a limitation on
+Maker's side as well.
+
+\begin{proposition}\label{twostop}
+Three replies to $p,q$ can spoil all the first pentagons in Section~7
+and at least two of the four at the second split, for every legal split
+of the following form. Each pair $p,d$ and $d,q$ uses opposite sides
+of its line, with far triples extending left of $p$ and right of $q$,
+respectively. The triples may be chosen from any fixed finite list
+in general position with $p,q$. Require $0<X_d<1$.
+\end{proposition}
+\begin{proof}
+Put one point just below the midpoint of $pq$, inside every triangle
+on $pq$ and a lower far vertex. Put two just above $pq$ at horizontal distances
+$\epsilon$ inwards from the ends and heights between $a\epsilon$
+and $2a\epsilon$. For small fixed $a>0$ and all small $\epsilon$ these hit
+all upper first pentagons by finiteness. All choices can be legal.
+
+Use a triangle from each pair to the far vertex whose slope from
+the outer endpoint differs most from the pair slope. The gap is
+uniformly positive, at least half the smallest slope spread of
+a triple, by finiteness and general position.
+In coordinates from the outer end pointing horizontally inwards,
+write the pair as $(0,0),(t,st)$ and the far vertex as $(-u,-zu)$.
+At abscissa $\epsilon<t$ the triangle extends from the pair line
+towards the far vertex by vertical distance
+$|s-z|u(t-\epsilon)/(t+u)$. If the assertion fails for arbitrarily
+small $\epsilon$, pass to a sequence with fixed far vertices and converging
+$d$. Indeed both pair slopes are bounded since the far slopes straddle
+them. For an interior limiting abscissa the displayed widths stay
+positive at both ends, so each near point hits one triangle, with
+equality on the pair line illegal. If $d\to p$, the slope at $q$
+tends to zero, so its near point hits the upper triangle there.
+The fixed midpoint guard hits the lower one by continuity. Indeed
+there are just finitely many limiting lower triangles, each with edge $pq$
+and third vertex strictly below it. The case $d\to q$ is symmetric.
+\end{proof}
+
+Neither restriction decides whether three replies stop a hexagon
+or two suffice for all large~$k$.
+
+\paragraph{Credits and checks.}
+OpenAI's GPT-6.3 Astra found the proofs and wrote them out
+in this paper and in the Lean files. Anthropic's Claude
+Opus 5.6 checked the proofs of Theorems~\ref{main} and~\ref{six} by hand
+in two separate readings, the second also covering the two method
+limitations. It simulated the finish of Theorem~\ref{six} exactly.
+It did not read the new Lean files. The full
+construction is too large to run. Sri Nesan ran the project
+and takes responsibility. No mathematician has refereed it.
+
+From an empty board Lean proves the threshold $k\ge6$ for a finite
+integer speed, even with exact counts. One strategy plays exactly four
+replies for every such $k$. Lean also proves that Maker forces a pentagon
+against any bounded schedule and a hexagon against a cap of two. The extensions to
+finite Breaker openings, late blocks and fractional rates, the two
+method limitations and the bounds on the limit rely on hand arguments.
+
+\begin{thebibliography}{1}
+\bibitem{games}
+A.~D\v{z}uklevski, D.~P\'alv\"olgyi, A.~Pokrovskiy, C.~D.~T\'oth,
+T.~Valla and L.~Verlinde.
+\href{https://doi.org/10.1016/j.tcs.2026.115999}{Erd\H{o}s--Szekeres Maker-Breaker games}.
+\emph{Theoretical Computer Science} \textbf{1077} (1 July 2026), 115999.
+Page references are to
+\href{https://arxiv.org/pdf/2505.15366v2}{arXiv:2505.15366v2},
+16 March 2026.
+\end{thebibliography}
+\end{document}
